@@ -361,6 +361,11 @@ mark{color:inherit;background:var(--k);border-radius:.3em;padding:.06em .2em;-we
 .faq p{padding:0 4rem 2.4rem 0;font-size:2.3rem;max-width:46em}
 
 /* 直式：手機與平板 */
+.biz{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;margin-top:3.6rem}
+.biz>div{background:var(--c);border-radius:3.6rem;padding:3.4rem 4rem 2.200rem}.biz h3{font-size:4.6rem;line-height:1.2}.biz .when{font-size:2rem;margin-top:.6rem}
+.biz dl{margin:2rem 0 0}.biz dl div{border-top:.2rem solid rgb(11 11 13/.2);padding:1.5rem 0}.biz dt{font-size:2.6rem;font-weight:900}.biz dd{margin:.2rem 0 0;font-size:2.2rem;line-height:1.5}
+@media (max-aspect-ratio:1/1){#biz-do h2{font-size:2.6rem!important;white-space:nowrap}.biz{grid-template-columns:1fr;gap:1rem;margin-top:1.4rem}.biz>div{border-radius:1.8rem;padding:1.200rem 1.6rem .5rem}.biz h3{font-size:2.1rem;display:inline}.biz .when{font-size:1.3rem;display:inline;margin-left:.8rem}
+ .biz dl{margin-top:.7rem}.biz dl div{border-top-width:.1rem;padding:.6rem 0}.biz dt{font-size:1.5rem}.biz dd{font-size:1.4rem;margin:0}}
 #why .big li{padding:2.1rem 0}
 .orbit{position:relative;width:69rem;height:62rem}
 .orbit .ray,.orbit .ray svg{position:absolute;inset:0;width:100%;height:100%}.ray path{fill:none;stroke:var(--lime);stroke-width:7;stroke-linecap:round;stroke-dasharray:0 15}
@@ -618,12 +623,10 @@ mark{color:inherit;background:var(--k);border-radius:.3em;padding:.06em .2em;-we
  </div></div>
 </section>
 
-<section class="pg" id="biz-do" style="--bg:var(--cream)" data-title="經營生意"><div class="do"><h2>經營生意，再交出兩件事</h2>
- <div><div class="tabs" role="group" aria-label="選擇練習"><button type="button">管理廣告</button><button type="button">回覆私訊</button></div></div>
- <div class="panes">
- <article class="job say"><p class="long">查看我的 Meta 廣告帳號，整理過去<mark class="fill">〔7 天〕</mark>每個廣告的花費、點擊率、轉換數和每次轉換成本，指出表現最好和最差的各兩個。列出建議調整的預算和該關掉的廣告，附上前後對照和原因，先不要動現有廣告。再參考表現最好的，建一個新廣告活動並維持暫停，每日預算不超過<mark class="fill">〔金額〕</mark>元，等我確認才開啟。</p><div><small>先連好 Meta 廣告帳號</small><button class="copy" type="button">複製指令</button></div></article>
- <article class="job say"><p class="long">幫我看 IG 還沒回的私訊，分成詢價、訂單問題、客訴、其他四類。依照我提供的<mark class="fill">〔常見問答〕</mark>擬好回覆，等我確認後再送出。問答裡沒有的、客訴和退款都不要自己回答，列出來給我處理。</p><div><small>先連好 IG 私訊，附上常見問答</small><button class="copy" type="button">複製指令</button></div></article>
- </div></div>
+<section class="pg" id="biz-do" style="--bg:var(--cream)" data-title="經營生意">
+ <h2 style="font-size:var(--vh,7.6rem)">廣告和私訊，也能請它幫忙</h2>
+ <div class="biz"><div style="--c:#fff"><h3>管理廣告</h3><p class="when">連上 Meta 廣告帳號後</p><dl><div><dt>分析數據</dt><dd>看花費和成效，挑出最好和最差的廣告</dd></div><div><dt>提出調整</dt><dd>建議預算怎麼改、哪些廣告該關</dd></div><div><dt>動手建廣告</dt><dd>先建好放著暫停，你確認才開始花錢</dd></div></dl></div><div style="--c:var(--lime)"><h3>回覆私訊</h3><p class="when">連上 IG 私訊後</p><dl><div><dt>先分類</dt><dd>詢價、訂單、客訴，一次幫你分好</dd></div><div><dt>擬好回覆</dt><dd>照你的常見問答寫，你確認才送出</dd></div><div><dt>難的留給你</dt><dd>客訴和退款，列出來由你處理</dd></div></dl></div></div>
+ <p class="end">發佈、送出、花錢之前，都要你點頭。</p>
 </section>
 
 <section class="pg dark" id="auto" style="--bg:var(--blue)" data-title="雲端排程">
