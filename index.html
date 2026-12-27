@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Muse實作課-小豪老師-傳啓資訊股份有限公司</title>
-<meta name="description" content="Muse 實作課的學員網頁，講師小豪老師 Haog，整頁切換的互動網站。上課學員用的教材，學會用 Meta 的 AI 代理 Muse：五大 AI 如何分工、安裝與安全設定、Muse 介面教學（左邊選單、主要與副聊天室、名字與 SOUL 與記憶）、手機應用、電腦應用、盯價格與雲端排程、影音短片與帶貨影片成品示範。每個練習都有生活版和工作版指令，可以直接複製。">
+<meta name="description" content="Muse 實作課的學員網頁，講師小豪老師 Haog，整頁切換的互動網站。上課學員用的教材，學會用 Meta 的 AI 代理 Muse：五大 AI 如何分工、安裝與安全設定、Muse 介面教學（左邊選單、主要與副聊天室、名字與 SOUL 與記憶）、手機應用、電腦應用、盯價格與雲端排程、社群經營、影音短片與帶貨影片成品示範。練習指令可以直接複製。">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -352,7 +352,7 @@ mark{color:inherit;background:var(--k);border-radius:.3em;padding:.06em .2em;-we
 .chk h3{font-size:5rem}
 
 /* 複習 */
-.faq{margin-top:3rem;display:grid;grid-template-columns:1fr 1fr;gap:0 6rem;align-items:start;min-height:48rem}
+.faq.panes{align-self:start;min-height:52rem;align-content:start}.hint{margin-top:2.4rem;font-size:2.2rem;font-weight:700}#faq .tabs button[aria-pressed=true]{color:var(--blue)}
 .faq details{border-top:.2rem solid rgb(11 11 13/.16)}
 .faq summary{display:flex;align-items:center;justify-content:space-between;min-height:max(8.4rem,48px);font-size:3rem;font-weight:900;list-style:none;cursor:pointer}
 .faq summary::-webkit-details-marker{display:none}
@@ -479,7 +479,7 @@ mark{color:inherit;background:var(--k);border-radius:.3em;padding:.06em .2em;-we
  .ref{aspect-ratio:auto;height:9.6rem;align-content:center;padding:0 1.6rem 0 9rem;border-radius:2rem;color:#fff}.ref .hill{display:none}.ref .go{left:1.6rem;top:50%;width:5.6rem;padding:1.3rem;translate:0 -50%}.ref span{font-size:1.45rem}.ref b{font-size:2.1rem}
  #flow h3{font-size:2.8rem}
  .chk{grid-template-columns:1fr;gap:1.4rem;margin-top:1.8rem}.chk li{border-top-width:.1rem;padding-top:1rem}.chk h3{font-size:2.6rem}
- .faq{margin-top:1.2rem;grid-template-columns:minmax(0,1fr);min-height:46.5rem;align-content:start}.faq summary{font-size:1.75rem;min-height:46px}.faq p{font-size:1.55rem;padding:0 2rem 1.4rem 0}.faq details{border-top-width:.1rem}
+ #faq h2{font-size:2.8rem}.faq.panes{min-height:33rem}.hint{margin-top:.9rem;font-size:1.4rem}#faq .tabs button{background:#eeeef0}#faq .tabs button[aria-pressed=true]{background:var(--blue);color:#fff}.faq summary{font-size:1.75rem;min-height:46px}.faq p{font-size:1.55rem;padding:0 2rem 1.4rem 0}.faq details{border-top-width:.1rem}
  .hm{display:none}
  :root{--vh:3.1rem;--v1:2.7rem;--fp:3.6rem;--fs:3.2rem;--fe:4.6rem;}
  .sq{width:22rem;margin:0 auto -2rem;order:-1}.walk{width:20rem;margin:0 auto -1rem}
@@ -711,18 +711,13 @@ mark{color:inherit;background:var(--k);border-radius:.3em;padding:.06em .2em;-we
  <img class="m sq mu" src="img/muse/wave-still.webp" data-anim="img/muse/wave.webp" alt="揮手的 Muse 公仔" width="600" height="600"></div>
 </section>
 
-<section class="pg" id="faq" style="--bg:#fff" data-title="課程重點複習">
- <h2 style="font-size:var(--vh,7.6rem)">課程重點，常見問題複習</h2><p class="lead">先自己回答，再點開對答案</p>
- <div class="faq"><div>
-  <details name="q"><summary>什麼事適合先交給 Muse？</summary><p>盯價格、訂位，還有要跑好幾個步驟的事。基本用途免費，額度每週重置。</p></details>
-  <details name="q"><summary>怎麼確認下載到對的 App？</summary><p>搜尋全名 Muse from Meta，確認開發者是 Meta Platforms, Inc.，再核對圖示。</p></details>
-  <details name="q"><summary>加入後 48 小時內要做什麼？</summary><p>到設定兌換邀請碼。註冊時不需要填，過了時間就來不及。</p></details>
-  <details name="q"><summary>它會不會自己花錢或寄信？</summary><p>權限設成「一律詢問」，就要先經過你核可。指令也寫清楚「不要自動下單」「不要寄出」。</p></details>
- </div><div>
-  <details name="q"><summary>怎麼讓它的回答更合用？</summary><p>先告訴它三件事：你的身分、回覆的習慣，還有哪些事一定要先問你。</p></details>
-  <details name="q"><summary>電腦關機，它還會繼續做嗎？</summary><p>雲端的工作和排程會繼續。用你的 Chrome 比價、填表時，瀏覽器要一直開著。</p></details>
-  <details name="q"><summary>排程要寫清楚哪四件事？</summary><p>多久一次、幾點、資料從哪來、什麼情況通知。不需要的排程就關掉，才不會一直用額度。</p></details>
-  <details name="q"><summary>帶貨影片的提示詞要寫什麼？</summary><p>主要人＆物、在哪裡、做什麼、說什麼、規格。發布前再檢查人物、品牌、標示和商用。</p></details>
+<section class="pg" id="faq" style="--bg:#fff" data-title="課程重點複習"><div class="do"><h2>課程重點，常見問題複習</h2>
+ <div><div class="tabs" role="group" aria-label="選擇複習範圍"><button type="button">安裝與設定</button><button type="button">手機與電腦</button><button type="button">排程與社群</button><button type="button">影音</button></div><p class="hint">先自己回答，再點開對答案</p></div>
+ <div class="panes faq">
+ <article class="job"><details name="q"><summary>怎麼確認下載到對的 App？</summary><p>搜尋全名 Muse from Meta，確認開發者是 Meta Platforms, Inc.，再核對圖示。</p></details><details name="q"><summary>加入後 48 小時內要做什麼？</summary><p>到設定兌換邀請碼。註冊時不需要填，過了時間就來不及。</p></details><details name="q"><summary>要不要連接 FB、IG？</summary><p>註冊時先分開。要整理 IG 收藏、排程發文或發 Threads 時，再到「設定、連接器」連接。</p></details><details name="q"><summary>怎麼讓它更懂我？</summary><p>先告訴它你的身分、習慣和界線。點上方頭像，還能改名字、SOUL（個性）和記憶。</p></details></article>
+ <article class="job"><details name="q"><summary>什麼事適合先交給 Muse？</summary><p>每週都要重做、要跑好幾個步驟的事，像訂位、比價、整理收藏和信件。先挑一件小事開始。</p></details><details name="q"><summary>主要和副聊天室怎麼分？</summary><p>臨時問一句、交代小事，用主要聊天室。會做好幾天的事，開一間副聊天室。兩邊記憶共用。</p></details><details name="q"><summary>指令裡的括號怎麼處理？</summary><p>括號裡的都是範例，換成自己的內容再送出，像店名、日期、人數和金額。</p></details><details name="q"><summary>怎樣才算訂到位子？</summary><p>先看它列的訂位摘要和低消規則，你確認後才送出。收到店家的成功通知，才算訂到。</p></details><details name="q"><summary>什麼時候用自己的瀏覽器？</summary><p>需要你已登入的網站時。先裝外掛、勾選「使用此瀏覽器」，做完之前瀏覽器要開著。</p></details></article>
+ <article class="job"><details name="q"><summary>排程要寫清楚哪四件事？</summary><p>多久一次、幾點、資料從哪來、什麼情況通知。</p></details><details name="q"><summary>電腦關機，排程還會跑嗎？</summary><p>會，排程在雲端執行。每跑一次都會用掉額度，不需要的就到「查看排定任務」刪除。</p></details><details name="q"><summary>收到機票低價通知，然後呢？</summary><p>先點進去確認價格還在、含不含託運行李，再自己下單。指令設的是一天查一次，價格可能已經變了。</p></details><details name="q"><summary>它會不會自己發文、花錢？</summary><p>權限設成「一律詢問」，發佈、送出、花錢之前都要你點頭。廣告和私訊也一樣。</p></details></article>
+ <article class="job"><details name="q"><summary>做影片前，先想清楚什麼？</summary><p>市場趨勢、競品、受眾、腳本、畫面，還有希望觀眾看完做什麼。</p></details><details name="q"><summary>帶貨影片的提示詞寫什麼？</summary><p>主要人＆物、在哪裡、做什麼、說什麼、規格，再附上產品圖和角色圖。</p></details><details name="q"><summary>怎麼學別人的影片？</summary><p>請它依時間碼拆解開頭、推進和結尾，再做一個不同題材的原創版本。它說看不到畫面，就不要採用。</p></details><details name="q"><summary>發布前要檢查哪四件事？</summary><p>人物、品牌、標示、商用。只用自己或虛構的人，擬真人物要標明 AI。</p></details></article>
  </div></div>
 </section>
 
