@@ -479,14 +479,13 @@ mark{color:inherit;background:var(--k);border-radius:.3em;padding:.06em .2em;-we
  .ref{aspect-ratio:auto;height:9.6rem;align-content:center;padding:0 1.6rem 0 9rem;border-radius:2rem;color:#fff}.ref .hill{display:none}.ref .go{left:1.6rem;top:50%;width:5.6rem;padding:1.3rem;translate:0 -50%}.ref span{font-size:1.45rem}.ref b{font-size:2.1rem}
  #flow h3{font-size:2.8rem}
  .chk{grid-template-columns:1fr;gap:1.4rem;margin-top:1.8rem}.chk li{border-top-width:.1rem;padding-top:1rem}.chk h3{font-size:2.6rem}
- #faq h2{font-size:2.8rem}.faq.panes{min-height:33rem}.hint{margin-top:.9rem;font-size:1.4rem}#faq .tabs button{background:#eeeef0}#faq .tabs button[aria-pressed=true]{background:var(--blue);color:#fff}.faq summary{font-size:1.75rem;min-height:46px}.faq p{font-size:1.55rem;padding:0 2rem 1.4rem 0}.faq details{border-top-width:.1rem}
+ #invite .split{gap:1.4rem}#faq h2{font-size:2.8rem}.faq.panes{min-height:33rem}.hint{margin-top:.9rem;font-size:1.4rem}#faq .tabs button{background:#eeeef0}#faq .tabs button[aria-pressed=true]{background:var(--blue);color:#fff}.faq summary{font-size:1.75rem;min-height:46px}.faq p{font-size:1.55rem;padding:0 2rem 1.4rem 0}.faq details{border-top-width:.1rem}
  .hm{display:none}
  :root{--vh:3.1rem;--v1:2.7rem;--fp:3.6rem;--fs:3.2rem;--fe:4.6rem;}
  .sq{width:22rem;margin:0 auto -2rem;order:-1}.walk{width:20rem;margin:0 auto -1rem}
  .split>div [style*="margin-top:3rem"]{margin-top:1.6rem!important}
 }
 @media (min-aspect-ratio:1001/1000){#safe .chk{grid-template-columns:repeat(3,1fr);gap:5rem}}
-.friends .code .ask{font-size:max(2.4rem,16px);letter-spacing:0}
 </style>
 </head>
 <body data-mode="life">
@@ -540,6 +539,16 @@ mark{color:inherit;background:var(--k);border-radius:.3em;padding:.06em .2em;-we
  <ul class="big"><li><h3>為什麼要分開</h3><p>有用戶回報註冊後，FB、IG、Threads 接連異常或停權。原因還沒證實，分開是預防做法。</p></li><li><h3>要知道的代價</h3><p>不連 FB、IG，Muse 就讀不到你的社群資料。<b style="display:block">要整理 IG 收藏時，再連接 IG。</b></p></li></ul></div>
 </section>
 
+<section class="pg" id="safe" style="--bg:var(--paper)" data-title="安全權限">
+ <h2>三個安全權限，<br>設好再開始用</h2>
+ <ul class="chk"><li><h3>一律詢問</h3><p>寄信和付款先由你核可。核可時先選「允許一次」。</p></li><li><h3>資料訓練</h3><p>設定、資料控制項。預設開啟，可以關閉。</p></li><li><h3>不貼密碼和證件</h3><p>任何聊天室都一樣。</p></li></ul>
+</section>
+
+<section class="pg dark" id="invite" style="--bg:var(--blue)" data-title="兌換邀請碼"><div class="split">
+ <div class="friends"><img src="img/invite-friends.webp" alt="四隻公仔站在一起：水滴、太空人、Muse 和狐狸" width="752" height="384"><div class="code"><b id="invite-code">PV5ZQB</b><button class="copy" data-copy="#invite-code" type="button">複製邀請碼</button></div></div>
+ <div><h2 style="font-size:var(--fs,6.8rem)">權限設好，<br>就兌換邀請碼</h2><p class="txt">加入後 48 小時內要換完，註冊時不需要填碼。</p><ul class="lst" style="margin-top:3rem"><li><h3>手機</h3><p>設定裡的「兌換邀請碼」</p></li><li><h3>網頁</h3><p>設定、一般，再找「兌換邀請碼」</p></li><li><h3 style="color:var(--lime)">雙方各得 10 億 token</h3></li></ul></div></div>
+</section>
+
 <section class="pg" id="ui-menu" style="--bg:var(--lime)" data-title="左邊選單"><div class="split">
  <div><h2 style="font-size:var(--fp,7.6rem)">左邊這排圖示，<br>各管什麼</h2><p class="txt">這是電腦網頁版的畫面，<br class="hm">手機版的排列會不一樣。</p></div>
  <ul class="rail"><li><i><svg class="ui" aria-hidden="true"><use href="#i-chat"/></svg></i><h3>聊天室</h3><p>跟 Muse 說話、交代事情。</p></li><li><i><svg class="ui" aria-hidden="true"><use href="#i-find"/></svg></i><h3>搜尋</h3><p>找以前聊過的內容。</p></li><li><i><svg class="ui" aria-hidden="true"><use href="#i-news"/></svg></i><h3>動態消息</h3><p>照你指定的主題，整理成一份個人簡報。</p></li><li><i><svg class="ui" aria-hidden="true"><use href="#i-idea"/></svg></i><h3>構想</h3><p>它猜你用得上的點子，按一下就開始做。</p></li><li><i><svg class="ui" aria-hidden="true"><use href="#i-goal"/></svg></i><h3>目標</h3><p>要長期追蹤的事，它在背景做，你來看進度。</p></li><li><i><svg class="ui" aria-hidden="true"><use href="#i-net"/></svg></i><h3>Muse 網路</h3><p>和朋友的 Muse 一起喬時間，要雙方同意。</p></li><li><i><svg class="ui" aria-hidden="true"><use href="#i-lib"/></svg></i><h3>資料庫</h3><p>做好的文件、圖片、影片都收在這裡。</p></li><li><i><svg class="ui" aria-hidden="true"><use href="#i-add"/></svg></i><h3>建立空間</h3><p>用說的做出小工具，像記帳表、旅行清單。</p></li></ul></div>
@@ -558,16 +567,6 @@ mark{color:inherit;background:var(--k);border-radius:.3em;padding:.06em .2em;-we
  <li><div class="card" style="--c:linear-gradient(125deg,#2a2397,#3b46a8 55%,#3f5fb0)" aria-hidden="true"><b>記憶</b><small>存取時請務必謹慎</small></div><div><h3>記憶，它認識的你</h3><p>你的工作、喜好、習慣。</p><p><b>怎麼改</b>點藍色卡片，記錯的那行改掉或刪掉。</p></div></li></ul>
  <div class="care"><div><h3>為什麼寫「務必謹慎」</h3><p>改了，它做事的方式就跟著變。先複製原文留底，一次只改一處，別寫密碼和證件號碼。</p></div><div><h3>建議寫什麼，直接拿範例</h3><p>貼到聊天室送出，它會幫你寫進去。</p><span><button class="more" type="button" data-open="#box-soul">SOUL 範例</button><button class="more" type="button" data-open="#box-mem">記憶範例</button></span></div></div>
 </section>
-<section class="pg dark" id="invite" style="--bg:var(--blue)" data-title="兌換邀請碼"><div class="split">
- <div class="friends"><img src="img/invite-friends.webp" alt="四隻公仔站在一起：水滴、太空人、Muse 和狐狸" width="752" height="384"><div class="code"><b class="ask">邀請碼上課時提供</b></div></div>
- <div><h2 style="font-size:var(--fs,6.8rem)">裝好就先<br>兌換邀請碼</h2><p class="txt">加入後 48 小時內要換完，註冊時不需要填碼。</p><ul class="lst" style="margin-top:3rem"><li><h3>手機</h3><p>設定裡的「兌換邀請碼」</p></li><li><h3>網頁</h3><p>設定、一般，再找「兌換邀請碼」</p></li><li><h3 style="color:var(--lime)">雙方各得 10 億 token</h3></li></ul></div></div>
-</section>
-
-<section class="pg" id="safe" style="--bg:var(--paper)" data-title="安全設定">
- <h2>權限先收緊，<br class="hm">再開始用</h2>
- <ul class="chk"><li><h3>一律詢問</h3><p>寄信和付款先由你核可。核可時先選「允許一次」。</p></li><li><h3>資料訓練</h3><p>設定、資料控制項。預設開啟，可以關閉。</p></li><li><h3>不貼密碼和證件</h3><p>任何聊天室都一樣。</p></li></ul>
-</section>
-
 <section class="pg" id="look" style="--bg:var(--cream)" data-title="名稱和外觀"><div class="split">
  <div><h2 style="font-size:var(--fp,8.6rem)">幫它取名，<br class="hm">換個外觀</h2><div class="opts">
   <label class="opt"><mark style="--k:#fff">名字</mark><input id="look-name" type="text" value="阿福" maxlength="8" autocomplete="off" placeholder="自己取一個"></label>
@@ -714,7 +713,7 @@ mark{color:inherit;background:var(--k);border-radius:.3em;padding:.06em .2em;-we
 <section class="pg" id="faq" style="--bg:#fff" data-title="課程重點複習"><div class="do"><h2>課程重點，常見問題複習</h2>
  <div><div class="tabs" role="group" aria-label="選擇複習範圍"><button type="button">安裝與設定</button><button type="button">手機與電腦</button><button type="button">排程與社群</button><button type="button">影音</button></div><p class="hint">先自己回答，再點開對答案</p></div>
  <div class="panes faq">
- <article class="job"><details name="q"><summary>怎麼確認下載到對的 App？</summary><p>搜尋全名 Muse from Meta，確認開發者是 Meta Platforms, Inc.，再核對圖示。</p></details><details name="q"><summary>加入後 48 小時內要做什麼？</summary><p>到設定兌換邀請碼。註冊時不需要填，過了時間就來不及。</p></details><details name="q"><summary>要不要連接 FB、IG？</summary><p>註冊時先分開。要整理 IG 收藏、排程發文或發 Threads 時，再到「設定、連接器」連接。</p></details><details name="q"><summary>怎麼讓它更懂我？</summary><p>先告訴它你的身分、習慣和界線。點上方頭像，還能改名字、SOUL（個性）和記憶。</p></details></article>
+ <article class="job"><details name="q"><summary>怎麼確認下載到對的 App？</summary><p>搜尋全名 Muse from Meta，確認開發者是 Meta Platforms, Inc.，再核對圖示。</p></details><details name="q"><summary>要不要連接 FB、IG？</summary><p>註冊時先分開。要整理 IG 收藏、排程發文或發 Threads 時，再到「設定、連接器」連接。</p></details><details name="q"><summary>三個安全權限是哪三個？</summary><p>權限設成「一律詢問」、決定要不要關閉資料訓練、不貼密碼和證件。</p></details><details name="q"><summary>加入後 48 小時內要做什麼？</summary><p>到設定兌換邀請碼。註冊時不需要填，過了時間就來不及。</p></details><details name="q"><summary>怎麼讓它更懂我？</summary><p>先告訴它你的身分、習慣和界線。點上方頭像，還能改名字、SOUL（個性）和記憶。</p></details></article>
  <article class="job"><details name="q"><summary>什麼事適合先交給 Muse？</summary><p>每週都要重做、要跑好幾個步驟的事，像訂位、比價、整理收藏和信件。先挑一件小事開始。</p></details><details name="q"><summary>主要和副聊天室怎麼分？</summary><p>臨時問一句、交代小事，用主要聊天室。會做好幾天的事，開一間副聊天室。兩邊記憶共用。</p></details><details name="q"><summary>指令裡的括號怎麼處理？</summary><p>括號裡的都是範例，換成自己的內容再送出，像店名、日期、人數和金額。</p></details><details name="q"><summary>怎樣才算訂到位子？</summary><p>先看它列的訂位摘要和低消規則，你確認後才送出。收到店家的成功通知，才算訂到。</p></details><details name="q"><summary>什麼時候用自己的瀏覽器？</summary><p>需要你已登入的網站時。先裝外掛、勾選「使用此瀏覽器」，做完之前瀏覽器要開著。</p></details></article>
  <article class="job"><details name="q"><summary>排程要寫清楚哪四件事？</summary><p>多久一次、幾點、資料從哪來、什麼情況通知。</p></details><details name="q"><summary>電腦關機，排程還會跑嗎？</summary><p>會，排程在雲端執行。每跑一次都會用掉額度，不需要的就到「查看排定任務」刪除。</p></details><details name="q"><summary>收到機票低價通知，然後呢？</summary><p>先點進去確認價格還在、含不含託運行李，再自己下單。指令設的是一天查一次，價格可能已經變了。</p></details><details name="q"><summary>它會不會自己發文、花錢？</summary><p>權限設成「一律詢問」，發佈、送出、花錢之前都要你點頭。廣告和私訊也一樣。</p></details></article>
  <article class="job"><details name="q"><summary>做影片前，先想清楚什麼？</summary><p>市場趨勢、競品、受眾、腳本、畫面，還有希望觀眾看完做什麼。</p></details><details name="q"><summary>帶貨影片的提示詞寫什麼？</summary><p>主要人＆物、在哪裡、做什麼、說什麼、規格，再附上產品圖和角色圖。</p></details><details name="q"><summary>怎麼學別人的影片？</summary><p>請它依時間碼拆解開頭、推進和結尾，再做一個不同題材的原創版本。它說看不到畫面，就不要採用。</p></details><details name="q"><summary>發布前要檢查哪四件事？</summary><p>人物、品牌、標示、商用。只用自己或虛構的人，擬真人物要標明 AI。</p></details></article>
