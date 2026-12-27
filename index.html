@@ -361,6 +361,7 @@ mark{color:inherit;background:var(--k);border-radius:.3em;padding:.06em .2em;-we
 .faq p{padding:0 4rem 2.4rem 0;font-size:2.3rem;max-width:46em}
 
 /* 直式：手機與平板 */
+.plush{display:block;width:52rem}.plush img{display:block;width:100%;height:auto;transform-origin:50% 91%;animation:sway 5s ease-in-out infinite}@keyframes sway{0%,100%{transform:rotate(-1.2deg)}25%,75%{transform:scale(1.012,.985)}50%{transform:rotate(1.2deg)}}@media (prefers-reduced-motion:reduce){.plush img{animation:none}}
 .path{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:1rem}.path li{counter-increment:n;display:grid;grid-template-columns:auto 1fr;gap:1.2rem;font-size:2.4rem;line-height:1.5;font-weight:700}
 .path li::before{content:counter(n);display:grid;place-items:center;width:3.6rem;height:3.6rem;border-radius:50%;background:var(--blue);color:#fff;font-size:2rem;font-weight:900}
 #safe .chk .path{margin-top:1.4rem}#safe .chk .path li{border:0;padding:0}#safe .chk p{margin-top:1.4rem}
@@ -424,7 +425,7 @@ mark{color:inherit;background:var(--k);border-radius:.3em;padding:.06em .2em;-we
  #home .cta{left:2.2rem;right:2.2rem;bottom:8.6rem;width:auto}#home .cta p{font-size:1.55rem;margin-bottom:1.4rem}
  #home .cta .btn{margin:0 .5rem 0 0}
  #tools{padding:6.6rem 2.2rem 7.8rem}#tools h2{font-size:2.6rem}
- .tool{grid-template-columns:1fr;gap:0}.tool>img{width:21rem;margin:-1rem auto -1.4rem}
+ .tool>.plush{width:21rem;margin:-1rem auto -1.4rem} .tool{grid-template-columns:1fr;gap:0}.tool>img{width:21rem;margin:-1rem auto -1.4rem}
  #t-gemini>img{width:19rem}.tool h3{font-size:4.8rem}.tool .fee{font-size:1.5rem;margin:.4rem 0 1rem}
  .tool dl{grid-template-columns:8.6rem 1fr;padding:.8rem 0;border-top-width:.1rem}.tool dt{font-size:1.35rem;line-height:1.4}.tool dd{font-size:1.6rem}
  .picks{gap:0;justify-content:space-between;margin-top:.6rem}.picks button{padding:0;border-radius:50%;width:6rem;height:6rem;justify-content:center;font-size:0}.picks img{width:6rem}
@@ -523,7 +524,7 @@ mark{color:inherit;background:var(--k);border-radius:.3em;padding:.06em .2em;-we
 
 <section class="pg" id="tools" data-title="五大 AI 分工">
  <h2>拿到工作，第一個找誰？</h2>
- <article class="tool on" id="t-muse" data-bg="#d0ec55"><img class="m mu" src="img/muse/idle-still.webp" data-anim="img/muse/idle.webp" alt="Muse 公仔" width="600" height="600"><div><h3>Muse</h3><p class="fee">代理功能月費：<b>0 美元，有額度限制</b></p><dl><dt>先找它的時候</dt><dd>盯價格、訂位，還有要跑好幾個步驟的事</dd></dl><dl><dt>留意</dt><dd>免費額度每週重置，用完要等</dd></dl><dl><dt>代理功能</dt><dd>本來就是代理，在自己的雲端電腦上執行</dd></dl></div></article>
+ <article class="tool on" id="t-muse" data-bg="#d0ec55"><span class="m mu plush"><img src="img/muse/plush-turn.webp" alt="絨毛的 Muse 公仔，身體側向右邊" width="1000" height="1000"></span><div><h3>Muse</h3><p class="fee">代理功能月費：<b>0 美元，有額度限制</b></p><dl><dt>先找它的時候</dt><dd>盯價格、訂位，還有要跑好幾個步驟的事</dd></dl><dl><dt>留意</dt><dd>免費額度每週重置，用完要等</dd></dl><dl><dt>代理功能</dt><dd>本來就是代理，在自己的雲端電腦上執行</dd></dl></div></article>
  <article class="tool" id="t-chatgpt" data-bg="#dcdce2"><img class="m" src="img/chatgpt.webp" alt="ChatGPT 公仔" width="960" height="960"><div><h3>ChatGPT</h3><p class="fee">代理功能月費：<b>20 美元起</b></p><dl><dt>先找它的時候</dt><dd>要一次做出文案和配圖，語音、檔案、生圖接著做</dd></dl><dl><dt>留意</dt><dd>免費版的上傳、圖片與進階研究有額度</dd></dl><dl><dt>代理：dots</dt><dd>持續盯著事情，有進展或要你決定時主動回報</dd></dl></div></article>
  <article class="tool" id="t-gemini" data-bg="#cfe3ff"><img class="m" src="img/gemini.webp" alt="Gemini 公仔" width="960" height="960"><div><h3>Gemini</h3><p class="fee">代理功能月費：<b>0 美元，台灣待確認</b></p><dl><dt>先找它的時候</dt><dd>整理 Gmail、日曆、雲端硬碟裡的資料和會議</dd></dl><dl><dt>留意</dt><dd>功能會因帳號類型與管理員設定而不同</dd></dl><dl><dt>代理：Tasks</dt><dd>在背景整理信件、追蹤票價。須滿 18 歲並用個人帳號</dd></dl></div></article>
  <article class="tool" id="t-grok" data-bg="#b9b9c4"><img class="m" src="img/grok.webp" alt="Grok 公仔" width="960" height="960"><div><h3>Grok</h3><p class="fee">代理功能月費：<b>30 美元起</b></p><dl><dt>先找它的時候</dt><dd>想知道大家正在吵什麼，追出 X 上的消息源頭</dd></dl><dl><dt>留意</dt><dd>X 上的聲量，不等於台灣市場的看法</dd></dl><dl><dt>代理：Grok Bot</dt><dd>打造一支自己的AI團隊，給不同角色各管理一塊</dd></dl></div></article>
