@@ -361,6 +361,13 @@ mark{color:inherit;background:var(--k);border-radius:.3em;padding:.06em .2em;-we
 .faq p{padding:0 4rem 2.4rem 0;font-size:2.3rem;max-width:46em}
 
 /* 直式：手機與平板 */
+.path{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:1rem}.path li{counter-increment:n;display:grid;grid-template-columns:auto 1fr;gap:1.2rem;font-size:2.4rem;line-height:1.5;font-weight:700}
+.path li::before{content:counter(n);display:grid;place-items:center;width:3.6rem;height:3.6rem;border-radius:50%;background:var(--blue);color:#fff;font-size:2rem;font-weight:900}
+#safe .chk .path{margin-top:1.4rem}#safe .chk .path li{border:0;padding:0}#safe .chk p{margin-top:1.4rem}
+.go{display:flex;align-items:center;gap:4rem;margin-top:3rem;padding:2rem 3rem;border-radius:2.4rem;background:#fff;width:fit-content}.go>b{font-size:2.6rem;font-weight:900}.go .path{display:flex;gap:4rem}.go .path li{display:flex;align-items:center}.go .ui{color:var(--blue);width:1.3em;height:1.3em}
+@media (min-aspect-ratio:1001/1000){#safe>h2{font-size:7.6rem}#safe>.chk{margin-top:3.4rem}}
+@media (max-aspect-ratio:1/1){.path{gap:.5rem}.path li{font-size:1.5rem;gap:.7rem}.path li::before{width:2.200rem;height:2.200rem;font-size:1.3rem}#safe .chk .path,#safe .chk p{margin-top:.5rem}#safe .chk h3{font-size:2.1rem}#safe .chk>li{padding:.8rem 0 .4rem}#safe .chk p{font-size:1.4rem}#safe>h2{font-size:2.6rem;white-space:nowrap}#safe>.chk{margin-top:1.200rem;gap:.4rem}
+ .go{display:block;width:auto;margin-top:1.4rem;padding:1.1rem 1.4rem;border-radius:1.6rem}.go>b{font-size:1.5rem}.go .path{display:grid;gap:.4rem;margin-top:.6rem}}
 .biz{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;margin-top:3.6rem}
 .biz>div{background:var(--c);border-radius:3.6rem;padding:3.4rem 4rem 2.200rem}.biz h3{font-size:4.6rem;line-height:1.2}.biz .when{font-size:2rem;margin-top:.6rem}
 .biz dl{margin:2rem 0 0}.biz dl div{border-top:.2rem solid rgb(11 11 13/.2);padding:1.5rem 0}.biz dt{font-size:2.6rem;font-weight:900}.biz dd{margin:.2rem 0 0;font-size:2.2rem;line-height:1.5}
@@ -485,7 +492,7 @@ mark{color:inherit;background:var(--k);border-radius:.3em;padding:.06em .2em;-we
  .sq{width:22rem;margin:0 auto -2rem;order:-1}.walk{width:20rem;margin:0 auto -1rem}
  .split>div [style*="margin-top:3rem"]{margin-top:1.6rem!important}
 }
-@media (min-aspect-ratio:1001/1000){#safe .chk{grid-template-columns:repeat(3,1fr);gap:5rem}}
+@media (min-aspect-ratio:1001/1000){#safe .chk{grid-template-columns:1.2fr 1.2fr .95fr;gap:5rem}}
 </style>
 </head>
 <body data-mode="life">
@@ -540,13 +547,14 @@ mark{color:inherit;background:var(--k);border-radius:.3em;padding:.06em .2em;-we
 </section>
 
 <section class="pg" id="safe" style="--bg:var(--paper)" data-title="安全權限">
- <h2>三個安全權限，<br>設好再開始用</h2>
- <ul class="chk"><li><h3>一律詢問</h3><p>寄信和付款先由你核可。核可時先選「允許一次」。</p></li><li><h3>資料訓練</h3><p>設定、資料控制項。預設開啟，可以關閉。</p></li><li><h3>不貼密碼和證件</h3><p>任何聊天室都一樣。</p></li></ul>
+ <h2>三個安全權限，設好再開始用</h2>
+ <div class="go"><b>打開 Muse App，先進設定</b><ol class="path"><li>點左上角「選單」<svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></li><li>點左下角齒輪「設定」<svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.800"/><circle cx="12" cy="12" r="6.800"/><circle cx="12" cy="12" r="9" stroke-width="3" stroke-linecap="butt" stroke-dasharray="3.534 3.534"/></svg></li></ol></div>
+ <ul class="chk"><li><h3>一律詢問</h3><ol class="path" start="3" style="counter-reset:n 2"><li>選「權限」</li><li><span>「連接器」和「網路存取」的預設，都改成<span style="white-space:nowrap">「一律詢問」</span></span></li></ol><p>之後它來請你核可，先選「允許一次」。</p></li><li><h3>關閉資料訓練</h3><ol class="path" start="3" style="counter-reset:n 2"><li>選「資料控制項」</li><li><span>關閉「協助改善我們的 AI 模型」，<span style="white-space:nowrap">再按確認</span></span></li></ol><p>這項預設是開啟的。</p></li><li><h3>不貼密碼和證件</h3><p>這是習慣，沒有開關。<br class="hm">任何聊天室都一樣。</p></li></ul>
 </section>
 
 <section class="pg dark" id="invite" style="--bg:var(--blue)" data-title="兌換邀請碼"><div class="split">
  <div class="friends"><img src="img/invite-friends.webp" alt="四隻公仔站在一起：水滴、太空人、Muse 和狐狸" width="752" height="384"><div class="code"><b id="invite-code">PV5ZQB</b><button class="copy" data-copy="#invite-code" type="button">複製邀請碼</button></div></div>
- <div><h2 style="font-size:var(--fs,6.8rem)">權限設好，<br>就兌換邀請碼</h2><p class="txt">加入後 48 小時內要換完，註冊時不需要填碼。</p><ul class="lst" style="margin-top:3rem"><li><h3>手機</h3><p>設定裡的「兌換邀請碼」</p></li><li><h3>網頁</h3><p>設定、一般，再找「兌換邀請碼」</p></li><li><h3 style="color:var(--lime)">雙方各得 10 億 token</h3></li></ul></div></div>
+ <div><h2 style="font-size:var(--fs,6.8rem)">權限設好，<br>就兌換邀請碼</h2><p class="txt">加入後 48 小時內要換完，註冊時不需要填碼。</p><ul class="lst" style="margin-top:3rem"><li><h3>手機</h3><p>左上角選單、左下角設定，再點「兌換邀請碼」</p></li><li><h3>網頁</h3><p>設定、一般，再找「兌換邀請碼」</p></li><li><h3 style="color:var(--lime)">雙方各得 10 億 token</h3></li></ul></div></div>
 </section>
 
 <section class="pg" id="ui-menu" style="--bg:var(--lime)" data-title="左邊選單"><div class="split">
