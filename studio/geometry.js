@@ -57,7 +57,7 @@ const FigureGeometry = (() => {
     const a=u*tau,b=(v-.5)*PI;
     return [sin(a)*cos(b),sin(b),cos(a)*cos(b)];
   };
-  const raised=(v,p)=>sign(v)*Math.pow(abs(v),p);
+  const raised=(v,p)=>abs(v)<1e-12?0:sign(v)*Math.pow(abs(v),p);
   function softBox(p,q,cols=24,rows=16){
     return surface(cols,rows,(u,v)=>{
       const y=(v-.5)*PI;
@@ -125,7 +125,7 @@ const FigureGeometry = (() => {
     case:softBox(.32,.29),
     pipe:lathe([[0,-1],[.91,-1],[1,-.97],[1,.97],[.91,1],[0,1]]),
     cone:lathe([[0,-1],[1,-1],[.004,1]]),
-    ring:ring(.125),rim:ring(.059),halo:ring(.205),
+    ring:ring(.125),rim:ring(.059),orbit:ring(.023),halo:ring(.205),
     cloud:surface(100,60,cloudPoint,cloudNormal),
     star:surface(100,56,starPoint)
   };

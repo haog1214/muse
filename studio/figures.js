@@ -29,14 +29,8 @@ const StudioFigures = (() => {
         const carry=pulse((t+.65)%9,1.8,7.8,1.8);
         return [49*carry-11*cos(t*.76),-43*carry+5*sin(t*1.2),-.61-1.98*carry+.13*sin(t)];
       }
-      case 2: {
-        const reach=pulse((t+1)%12,2.6,9.5,2.3);
-        return [44*reach-14,-26*reach+8,1.01+1.44*reach+.075*cos(2*t)];
-      }
-      case 3: {
-        const scan=sin(t*.68-.8);
-        return [52*scan,15*scan+5*cos(.6*t),1.64+.64*scan+.06*cos(t*1.9)];
-      }
+      case 2: return [0,0,-.66+.039*sin(t*.92)];
+      case 3: return [0,0,-.97+.045*sin(t*1.44)];
       default: return [0,0,2.56+.2*sin(t*.94)+.034*cos(t*2.4)];
     }
   }
@@ -116,17 +110,19 @@ const StudioFigures = (() => {
     }
 
     function booking(){
-      const phase=(t+1)%12, check=pulse(phase,2.6,9.5,2.3);
-      const walk=pulse(phase,2.55,5.2,.44)+pulse(phase,7,9.75,.44);
-      const step=sin(t*7.2)*walk;
-      const torso=frame(pose,0,.419+.028*abs(step),0,0,.018+.039*sin(t*1.4),.048*step);
+      const sit=actor.seated||0;
+      const cycle=(t+.5)%3.9;
+      const swipe=pulse(cycle,.76,1.74,.42)+.62*pulse(cycle,2.13,2.95,.31);
+      const check=pulse(cycle,3.03,3.86,.39);
+      const torso=frame(pose,0,.419-.135*sit+.007*sin(t*2.64),-.02*sit,0,.023-.083*sit+.022*sin(t*1.4),.017*sin(t*1.28));
       put('cushion',torso,[.325,.312,.289],hood);
       volume(torso,0,0,0,.29);
       for(const d of [-1,1]){
-        const leg=frame(pose,.143*d,.11+.069*Math.max(0,step*d),.035+.094*step*d,0,.18*step*d);
-        put('cushion',leg,[.13,.122,.158],'#fce1c1');
+        const bounce=.023*sin(t*3.15+d*1.7);
+        const leg=frame(pose,.15*d,.11+sit*(bounce-.055),.035+.292*sit,0,-.42*sit);
+        put('cushion',leg,[.121,.117,.16],'#fce1c1');
       }
-      const head=frame(torso,0,.373,.016,.11*sin(2*t),.13-.40*check+.07*cos(t*2.5),-.085*sin(t*1.66));
+      const head=frame(torso,0,.373,.016,.104+.075*sin(1.46*t),.23-.19*check+.046*swipe+.02*cos(t*2.5),-.05*sin(t*1.69));
       put('large',head,[.349,.337,.326],hood);
       volume(head,0,0,0,.328);
       ball(head,[0,-.008,.174],[.287,.224,.166],'#fce2c1');
@@ -137,44 +133,111 @@ const StudioFigures = (() => {
         ball(head,[.164*d,-.056,.310],[.037,.016,.008],'#f5b9a8',VELVET,'bead');
       }
       smile(head,-.07,.338,.033,.016,.007);
-      // 一手持裝置，另一手點選選項並向服務鈴示意。
-      const pad=frame(torso,-.165,.069+.034*sin(t*1.86),.478,-.20,.42+.12*sin(2*t),.055*cos(t));
-      put('box',pad,[.137,.178,.019],'#414862',SOLID);
-      put('box',frame(pad,0,0,-.019),[.125,.161,.004],'#f5f6ff',INK);
-      bar(pad,[-.086,.104,-.024],[.075,.104,-.024],.013,'#6f8cea');
-      for(let i=0;i<3;i++)bar(pad,[-.084,.047-i*.066,-.024],[.08-i*.03,.047-i*.066,-.024],.011,'#9accbf');
-      ball(pad,[0,0,.02],[.031,.031,.005],'#a9b5da',SOLID,'bead');
-      const palm=point(pad,-.117,-.059,.015);
-      limb(I,point(torso,-.288,.087,0),palm,.086,hood);
-      ball(I,palm,.085,hood);
-      const tap=pulse(phase,5.35,7.15,.66);
-      const hand=point(torso,.006+.14*tap,.091+.229*tap+.036*sin(5.3*t),.369+.126*tap+.028*cos(t*5.3));
-      const elbow=point(torso,.342,-.045+.14*tap,.173);
-      limb(I,point(torso,.263,.102,0),elbow,.097,hood);
-      limb(I,elbow,hand,.083,hood);
-      ball(I,hand,.08,hood);
+      // 直式手機與握持點共用座標，右手沿螢幕滑動後收回。
+      const phone=frame(torso,-.02,.066+.045*check+.009*swipe,.476,-.024,.31+.06*sin(2*t)-.06*check,.065*cos(t));
+      put('box',phone,[.102,.178,.016],'#333954',SOLID);
+      put('box',frame(phone,0,0,.016),[.098,.174,.004],'#6673af',SOLID);
+      put('case',frame(phone,.044,.122,.024),[.037,.04,.006],'#adb8e2',SOLID);
+      for(const d of [-1,1])ball(phone,[.044+d*.014,.122+d*.016,.033],.013,'#111634',EYE,'bead');
+      put('box',frame(phone,0,0,-.017),[.094,.167,.004],'#ebf4ff',INK);
+      bar(phone,[-.066,.119,-.023],[.063,.119,-.023],.011,'#7085ff');
+      for(let i=0;i<4;i++){
+        const y=.058-((i*.05+.049*swipe)%.20);
+        bar(phone,[-.063,y,-.023],[i%2?.053:.026,y,-.023],.009,i%2?'#8697dd':'#76c0aa');
+      }
+      for(const d of [-1,1]){
+        const shoulder=point(torso,d*.253,.13,.024);
+        const elbow=point(torso,d*.321,-.018+.042*swipe,.206);
+        const hand=d<0?point(phone,-.109,-.079,.005):point(phone,.123-.036*swipe,-.09+.124*swipe,-.052-.038*swipe);
+        limb(I,shoulder,elbow,.093,hood);
+        limb(I,elbow,hand,.08,hood);
+        ball(I,elbow,.088,hood,VELVET,'bead');
+        ball(I,hand,.075,hood);
+      }
     }
 
-    function research(){
-      const tilt=-.42+.12*cos(t*2.14);
-      const b=frame(pose,0,.496,0,0,tilt,.375+.17*sin(t*.98));
+    function command(){
+      const phase=StudioCommand.phase(t);
+      const tap=pulse(phase,.12,.48,.155), pointOut=pulse(phase,.49,.95,.19);
+      const b=frame(pose,0,.496+.005*cos(2.7*t),0,.075+.04*sin(1.76*t),-.29+.285*tap-.033*pointOut,.44+.045*sin(t*2.04));
       put('large',b,[.5,.495,.496],white);
       volume(b,0,0,0,.49);
       for(const d of [-1,1])eye(b,.102*d,.045,.483,.045,.108,d*.21);
-      // 追蹤螢幕走勢的放大鏡，鏡框中空，轉到側面可以看見厚度。
-      const center=point(pose,-.185,.973+.075*sin(t*2.09),.746+.036*cos(t*1.82));
-      const lens=frame(I,...center,yaw-1.37+.16*sin(t*1.43),-.16,-.42);
-      const grip=point(lens,0,-.327,0);
-      limb(I,point(pose,-.283,.553,.329),grip,.063,white);
-      put('ring',lens,[.142,.142,.192],'#354775',SOLID);
-      put('rim',frame(lens,0,0,.019),[.127,.127,.14],'#6db5f9',SOLID);
-      bar(lens,[0,-.128,0],[0,-.208,0],.023,'#8da6c7');
-      bar(lens,[0,-.195,0],[0,-.433,0],.038,'#2d3754');
-      ball(lens,[0,-.327,0],[.078,.078,.082],white);
-      for(let i=0;i<7;i++){
-        const a=1.87+i*.092;
-        bar(lens,[.102*cos(a),.102*sin(a),.018],[.102*cos(a+.095),.102*sin(a+.095),.018],.007,'#fffefe',INK);
+      // 面向中央夥伴，先觸碰桌緣的發送鍵，再伸手示意派工。
+      const desk=StudioCommand.table;
+      const ready=!actor.anchor&&actor.turn==null&&abs(x-desk.x)<width&&abs(y-desk.y)<width*.35&&abs(yaw-desk.yaw)<.65;
+      for(const d of [-1,1]){
+        const shoulder=point(b,.334*d,-.056,.204);
+        const elbow=point(pose,d*.432,.434+(d<0?.145:.03)*pointOut,.353);
+        const hand=point(pose,d*.348,.514+.014*sin(2*t+d),.553);
+        const target=d===1?point(pose,.353,.573,.638):point(pose,-.298,.745,.748);
+        const tapKey=point(pose,.325*d,.484,.66);
+        if(ready){
+          const key=point(frame(I,0,0,0,desk.yaw),d*.32,.486,-.329);
+          key[0]+=(desk.x-x)/width;
+          key[2]+=(desk.y-y)/(.365*width);
+          for(let j=0;j<3;j++)tapKey[j]=key[j];
+        }
+        const press=tap*(d===(StudioCommand.tick(t)%2?1:-1)?1:.18);
+        for(let j=0;j<3;j++)hand[j]=mix(mix(hand[j],tapKey[j],press),target[j],pointOut);
+        limb(I,shoulder,elbow,.077,white);
+        limb(I,elbow,hand,.069,white);
+        ball(I,elbow,.071,white,VELVET,'bead');
+        ball(I,hand,[.086,.078,.09],white);
       }
+    }
+
+    function consoleTable(){
+      const phase=StudioCommand.phase(t),active=StudioCommand.tick(t);
+      const glow=StudioCommand.colors[active];
+      const panel=(p,w,h,d,col,mat=SOLID)=>put('box',frame(pose,...p),[w,h,d],col,mat);
+      // 雙層金屬框、深色玻璃桌面。以公仔寬度為單位，桌高約為球身的四成。
+      panel([0,.033,0],.597,.034,.307,'#475160');
+      panel([0,.071,0],.541,.013,.255,'#bce4f4',INK);
+      panel([0,.196,0],.515,.122,.249,'#d8dce4');
+      panel([0,.211,.251],.388,.082,.006,'#374155');
+      for(let j=0;j<7;j++)panel([-.29+.038*j,.21,.26],.006,.045,.006,'#67758b');
+      for(let j=0;j<4;j++)panel([.12+.059*j,.21,.26],.017,.009,.005,StudioCommand.colors[j],INK);
+      panel([0,.31,0],.787,.038,.427,'#424e67');
+      panel([0,.35,0],.83,.029,.472,'#d9e3ec');
+      panel([0,.38,0],.83,.009,.473,'#79e4ff',INK);
+      panel([0,.403,0],.836,.017,.48,'#303c50');
+      panel([0,.42,0],.793,.006,.438,'#12263f',INK);
+      const h=.435;
+      const link=(x,z,x2,z2,r,color,height=h)=>bar(pose,[x,height,z],[x2,height,z2],r,color,INK);
+      const circle=(x,z,r,col,height=h)=>put('rim',frame(pose,x,height,z,0,PI/2),[r,r,.09],col,INK);
+      for(let i=-4;i<=4;i++)link(i*.15,-.39,i*.15,.39,.0023,'#31526b',.428);
+      for(let i=-2;i<=2;i++)link(-.73,i*.15,.73,i*.15,.0023,'#31526b',.428);
+      for(const d of [-1,1]){
+        panel([.32*d,h,-.329],.117,.008,.052,'#395368',INK);
+        panel([.32*d,h+.009,-.329],.085,.005,.021,(active%2?1:-1)===d?glow:'#a3bccd',INK);
+      }
+      for(let j=0;j<4;j++){
+        const x=j%2?.566:-.566,z=j<2?-.184:.196,col=StudioCommand.colors[j];
+        link(.143*Math.sign(x),.16*Math.sign(z),x,z,.005,'#4b799b');
+        circle(x,z,.087,col,h+.008);
+        ball(pose,[x,h+.013,z],[.049,.012,.049],col,INK,'bead');
+        if(j===active){
+          const q=smooth((phase-.31)/.38);
+          circle(x,z,.121+.032*q,col,h+.009);
+          ball(pose,[x*(.25+.75*q),h+.033,z*q],[.033,.021,.033],'#f0fdff',INK,'bead');
+        }
+      }
+      circle(0,0,.254,'#5c8da2');
+      circle(0,0,.19,glow,h+.009);
+      circle(0,0,.113+.035*sin(t*3),'#80cfff',h+.013);
+      const a=t*1.84;
+      link(0,0,.231*cos(a),.231*sin(a),.0065,glow,h+.017);
+      // 指揮桌中心的全息球隨派工轉動，貼近桌面以保留視線。
+      const globe=frame(pose,0,.605+.01*sin(t*3.3),0,t*.74,0,.19);
+      for(let i=0;i<4;i++){
+        put('orbit',frame(globe,0,0,0,i*PI/4),[.128,.128,.116],i%2?'#72d9fa':glow,INK);
+      }
+      for(let i=-1;i<=1;i++){
+        const radius=i===0?.129:.11;
+        put('orbit',frame(globe,0,.065*i,0,0,PI/2),[radius,radius,.125],i===0?'#d8faff':'#67d2e3',INK);
+      }
+      ball(globe,[0,0,0],.027,glow,INK,'bead');
     }
 
     function write(){
@@ -208,7 +271,7 @@ const StudioFigures = (() => {
         ball(I,hand,[.092,.068,.086],orange);
       }
     }
-    [sketch,schedule,booking,research,write][index]();
+    [sketch,schedule,booking,command,write,consoleTable][index]();
     return {parts,occlusion,x,y,width,lift};
   }
   return {movement,build};

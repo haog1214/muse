@@ -1,4 +1,4 @@
-/* 首頁工作室：接上 Codex 版的 geometry / render / figures / interaction，這裡只負責鏡頭、特寫與任務內容 */
+/* 首頁工作室：接上 Codex 版的 geometry / command / render / figures / interaction，這裡只負責鏡頭、特寫與任務內容 */
 (() => {
 'use strict';
 const $=s=>document.querySelector(s);
@@ -8,8 +8,8 @@ const tall=matchMedia('(max-aspect-ratio:1/1)');
 const team=[
  {pick:'chatgpt',tone:'#087e67',stand:[352,610,203.3],proportion:.8,title:'文案和配圖一起做',text:'先用語音說出想法、上傳檔案，接著寫文案、生成圖片。',prompt:'請讀這份活動簡報，寫一篇 80 字的社群貼文，再生成一張正方形配圖。畫面上方留白，方便我加標題。'},
  {pick:'gemini',tone:'#4858d8',stand:[560,523,171],proportion:1,title:'整理信箱與會議',text:'把 Gmail 的往來信件、日曆行程和雲端硬碟的資料整理在一起。',prompt:'請從明天的日曆找出專案會議，再整理 Gmail 的相關信件和雲端硬碟裡的提案。列出三個待確認事項，並附上來源連結。'},
- {pick:'muse',tone:'#ac6a0d',stand:[1056,546,157],proportion:1.12,title:'訂位、比價、盯消息',text:'把條件和預算一起交代，讓它先比價，等你確認再訂位。',prompt:'幫我找週五晚上六點、台北車站附近可訂四人的餐廳，每人預算 800 元。比較三家餐廳的價位與空位，等我確認後再訂位。'},
- {pick:'grok',tone:'#2366b7',stand:[1318,622,159.6],proportion:1,title:'追即時話題',text:'整理 X 上的不同說法，再沿著轉貼和引用追查消息源頭。',prompt:'請追查 X 上這則熱門消息，按時間列出能找到的最早貼文、後續轉貼和原始連結。把有證據的資訊與推測分開。'},
+ {pick:'muse',tone:'#ac6a0d',stand:[1018,380,157],proportion:1.12,title:'訂位、比價、盯消息',text:'把條件和預算一起交代，讓它先比價，等你確認再訂位。',prompt:'幫我找週五晚上六點、台北車站附近可訂四人的餐廳，每人預算 800 元。比較三家餐廳的價位與空位，等我確認後再訂位。'},
+ {pick:'grok',tone:'#2366b7',stand:[1354,602,159.6],proportion:1,title:'追即時話題\n與分派任務',text:'先從 X 上的討論追查消息源頭，再把查證結果分派給團隊。指揮桌是課堂分工的模擬。',prompt:'請追查這則熱門消息的原始貼文與時間，列出來源連結，區分已查證資訊與推測。再為圖文、會議、比價和網頁四項工作各寫一份任務說明，列出交付內容與驗收方式。'},
  {pick:'claude',tone:'#ce4b24',stand:[683,770,181],proportion:1.2,title:'長文件與網頁',text:'比對兩版合約、修改長篇稿件，或把整理好的內容做成網頁。',prompt:'請比對這兩版合約，標出付款、交期和解約條款的差異，附上對應頁碼，再做成一頁能搜尋和篩選的對照網頁。'}
 ];
 let current=-1,origin=null,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -24,10 +24,12 @@ function layout(){
   if(current>=0){
     const p=team[current],[bx,by,w]=p.stand,[fx,fy]=models.figures[current].anchor||[bx,by];
     const free=tall.matches?[W,detail.offsetTop]:[detail.offsetLeft,H];
-    const shown=tall.matches?Math.min(W*2.5,free[1]*4.4):Math.min(free[0]*2.6,H*3);
+    /* 指揮桌與四面螢幕要一起入鏡，所以 Grok 在原位時鏡頭拉遠 */
+    const command=current===3&&!models.figures[3].anchor;
+    const shown=command?Math.min(free[0]*2.4,H*(tall.matches?2.6:2.4)):tall.matches?Math.min(W*2.5,free[1]*4.4):Math.min(free[0]*2.6,H*3);
     zoom=shown/natural;
-    x=free[0]/2-(fx-836)/1672*shown;
-    y=free[1]*(tall.matches?.6:.56)-(fy-w*(p.proportion*.5+(current===1?.29:0))-470.5)/1672*shown;
+    x=free[0]/2-((command?1290:fx)-836)/1672*shown;
+    y=free[1]*(tall.matches?(command?.44:current===2?.54:.6):.56)-((command?480:fy-w*(p.proportion*.5+(current===1?.29:0)))-470.5)/1672*shown;
   }
   camera.style.transform=`translate3d(${x}px,${y}px,0) scale(${zoom})`;
   models.update(natural,zoom);

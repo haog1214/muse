@@ -81,13 +81,13 @@ function mountFigures(options) {
   });
 
   function floorPoint(px,py) {
-    // 扣除牆面、兩側櫃子與工作桌占用的地面。
+    // 扣除牆面、沙發與工作桌占用的地面。
     const x=clamp(px,215,1457);
     let low=374+Math.abs(835-x)*.375;
     if(x<500)low+=37;
     if(x>=490&&x<=713)low=Math.max(low,485-(x-490)*.33);
-    if(x>864&&x<1192)low=Math.max(low,407+(x-864)*.348);
-    if(x>=1192)low=Math.max(low,525+(x-1192)*.34);
+    if(x>864&&x<1162)low=Math.max(low,435+(x-864)*.338);
+    if(x>=1162)low=Math.max(low,485+(x-1162)*.34);
     const high=893-Math.abs(835-x)*.386;
     let y=clamp(py,low,high);
     // 家具後側的窄道不能容納整隻公仔，移向桌面時沿桌邊滑行。
@@ -99,6 +99,13 @@ function mountFigures(options) {
         else y=Math.min(high,front+20);
       }
     }
+    // 將斜放的指揮桌投影到拖曳位置，讓公仔停在離手勢最近的桌緣。
+    const desk=StudioCommand.table;
+    const dx=x-desk.x,cs=Math.cos(desk.yaw),sn=-Math.sin(desk.yaw);
+    const w=desk.width*1.10,d=desk.width*.74;
+    const back=desk.y+.365*Math.max((-w-dx*cs)/sn,(-d+dx*sn)/cs);
+    const front=desk.y+.365*Math.min((w-dx*cs)/sn,(d+dx*sn)/cs);
+    if(y>back&&y<front)y=front>high||y-back<front-y?Math.max(low,back):front;
     return [x,y];
   }
   function drawPose(i,f){
@@ -106,25 +113,32 @@ function mountFigures(options) {
     const [dx,dy,rot]=StudioFigures.movement(i,simTime);
     f.x=f.anchor?f.anchor[0]:ox+dx;
     f.y=f.anchor?f.anchor[1]:oy+dy;
-    f.yaw=f.turn??rot;
+    f.seated=Number(i===2&&!f.anchor);
+    if(i===3&&f.turn==null){
+      const [cx,cy]=figures[4].anchor||team[4].stand;
+      f.yaw=Math.atan2(cx-f.x,(cy-f.y)/.365)+rot+.97;
+    }else f.yaw=f.turn??rot;
     if(returning){
       const a=clamp((performance.now()-returning.time)/660,0,1),p=1-a*a*(3-2*a);
       const origin=returning.from[i];
       f.x+=(origin.x-f.x)*p; f.y+=(origin.y-f.y)*p; f.yaw+=wrap(origin.yaw-f.yaw)*p;
+      f.seated+=((origin.seated||0)-f.seated)*p;
       if(a===1)returning=null;
     }
     const model=StudioFigures.build(i,simTime,f);
     const station=stations[i];
+    station.classList.toggle('seated',f.seated>.5);
     station.style.left=(f.x/1672*100)+'%';
-    station.style.top=((f.y-model.lift*f.width*.93)/941*100)+'%';
+    station.style.top=((f.y-model.lift*f.width*.93+f.seated*15)/941*100)+'%';
     station.style.zIndex=Math.round(f.y);
     station.style.setProperty('--rise',(model.lift*100*.93/team[i].proportion)+'%');
     const behindDesk=f.x>550&&f.x<1088&&f.y<558+(f.x-575)*.37;
-    station.firstChild.style.opacity=behindDesk ? .105 : clamp(1-model.lift*1.8,.23,.98);
+    station.firstChild.style.opacity=f.seated ? .7 : behindDesk ? .105 : clamp(1-model.lift*1.8,.23,.98);
     return model;
   }
   function render(){
-    const view=getCurrent(),frames=[];
+    StudioCommand.display(simTime);
+    const view=getCurrent(),frames=[StudioFigures.build(5,simTime,StudioCommand.table)];
     for(let i=0;i<figures.length;i++){
       if(view>=0&&view!==i)continue;
       frames.push(drawPose(i,figures[i]));
