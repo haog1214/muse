@@ -53,9 +53,13 @@ $('button',clip).onclick=()=>{clip.classList.add('play');film.controls=true;cine
 film.onerror=async()=>{if(!clip.classList.contains('play')||film.src.startsWith('blob:'))return;try{film.src=URL.createObjectURL(await (await fetch(film.src)).blob());roll()}catch{stop()}};
 film.onended=stop;$('button',cinema).onclick=stop;cinema.onclose=stop;cinema.onclick=e=>{if(e.target===cinema)stop()};
 /* 提示詞視窗：關閉、點視窗外、Esc 或翻頁就收起 */
-const boxes=$$('dialog.box');
+const boxes=$$('dialog.box,#qr-big');
 $$('[data-open]').forEach(b=>b.onclick=()=>{const d=$(b.dataset.open);d.showModal();d.scrollTop=0});
-boxes.forEach(d=>{$('.shut',d).onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()}});
+boxes.forEach(d=>{$('.shut',d).onclick=()=>d.close();d.onclick=e=>{if(e.target===d||d.id==='qr-big')d.close()}});
+/* 封面：點精靈切換群組 QR Code */
+const tap=$('.tap'),qr=$('.qr');
+tap.onclick=()=>{const o=$('#cover').classList.toggle('open');qr.hidden=!o;tap.setAttribute('aria-expanded',o);tap.setAttribute('aria-label',o?'收起課程 LINE 群組 QR Code':'顯示課程 LINE 群組 QR Code');
+  if(!calm){const t={duration:600,easing:'cubic-bezier(.16,1,.3,1)'};$('.ttl h1').animate([{opacity:.2,transform:`translateY(${o?6:-6}rem)`},{opacity:1,transform:'none'}],t);if(o)qr.animate([{opacity:0,transform:'translateY(5rem)'},{opacity:1,transform:'none'}],t)}};
 /* 動畫圖：先顯示靜態圖，輪到這一頁或前一頁時才載入；減少動態時維持靜態 */
 const wake=p=>p&&!calm&&$$('[data-anim]',p).filter(e=>getComputedStyle(e).display!=='none'&&getComputedStyle(e.parentNode).display!=='none').forEach(e=>{const src=e.dataset.anim;e.removeAttribute('data-anim');const im=new Image();im.src=src;im.decode().then(()=>e.src=src).catch(()=>{})});
 function show(i){stop();boxes.forEach(d=>d.open&&d.close());pages.forEach((p,k)=>{p.classList.toggle('on',k===i);p.inert=k!==i});cur=i;pages[i].scrollTop=0;wake(pages[i]);setTimeout(()=>wake(pages[i+1]),1200)}
