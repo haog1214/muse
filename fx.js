@@ -58,7 +58,8 @@ $$('[data-open]').forEach(b=>b.onclick=()=>{const d=$(b.dataset.open);d.showModa
 boxes.forEach(d=>{$('.shut',d).onclick=()=>d.close();d.onclick=e=>{if(e.target===d||d.id==='qr-big')d.close()}});
 /* 封面：點精靈切換群組 QR Code */
 const tap=$('.tap'),qr=$('.qr');
-tap.onclick=()=>{const o=$('#cover').classList.toggle('open');qr.hidden=!o;tap.setAttribute('aria-expanded',o);tap.setAttribute('aria-label',o?'收起課程 LINE 群組 QR Code':'顯示課程 LINE 群組 QR Code');
+$('#qr-big').addEventListener('close',()=>qr.matches(':focus-visible')||qr.blur());
+tap.onclick=e=>{if(e.detail)tap.blur();const o=$('#cover').classList.toggle('open');qr.hidden=!o;tap.setAttribute('aria-expanded',o);tap.setAttribute('aria-label',o?'收起課程 LINE 群組 QR Code':'顯示課程 LINE 群組 QR Code');
   if(!calm){const t={duration:600,easing:'cubic-bezier(.16,1,.3,1)'};$('.ttl h1').animate([{opacity:.2,transform:`translateY(${o?6:-6}rem)`},{opacity:1,transform:'none'}],t);if(o)qr.animate([{opacity:0,transform:'translateY(5rem)'},{opacity:1,transform:'none'}],t)}};
 /* 動畫圖：先顯示靜態圖，輪到這一頁或前一頁時才載入；減少動態時維持靜態 */
 const wake=p=>p&&!calm&&$$('[data-anim]',p).filter(e=>getComputedStyle(e).display!=='none'&&getComputedStyle(e.parentNode).display!=='none').forEach(e=>{const src=e.dataset.anim;e.removeAttribute('data-anim');const im=new Image();im.src=src;im.decode().then(()=>e.src=src).catch(()=>{})});
