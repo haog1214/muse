@@ -287,7 +287,7 @@ mark{color:inherit;background:var(--k);border-radius:.3em;padding:.06em .2em;-we
 .tabs button:hover{opacity:1}
 .tabs+.mode{margin-top:3rem}
 .panes{min-height:36rem;display:grid;align-content:center}
-.panes .say p{font-size:4.2rem}.panes .say p.long,#weekly .say p.long,#watch .say p.long{font-size:3rem;line-height:1.6}.fill{--k:var(--lime)}
+.panes .say p{font-size:4.2rem}.panes .say p.long,#weekly .say p.long,#watch .say p.long{font-size:3rem;line-height:1.6}#tender .say p.long{font-size:2.5rem;line-height:1.6}.fill{--k:var(--lime)}
 
 /* 排程 */
 .sent{font-size:6rem;font-weight:900;line-height:1.5;margin-top:2.6rem}
@@ -409,7 +409,7 @@ mark{color:inherit;background:var(--k);border-radius:.3em;padding:.06em .2em;-we
  .mode{padding:.4rem}.mode button{min-height:44px;padding:0 1.8rem;font-size:1.5rem}
  .say{border-radius:2.4rem;padding:2.2rem 2.2rem 1.4rem}.say p{font-size:1.85rem;line-height:1.65}
  .say div{margin-top:1.4rem;padding-top:1rem;border-top-width:.1rem;gap:1rem}.say small{font-size:1.4rem;line-height:1.4}
- .panes .say p{font-size:1.95rem}.panes .say p.long,#weekly .say p.long,#watch .say p.long{font-size:1.5rem;line-height:1.55}#phone-do h2{font-size:3rem}#phone-do .say{padding:1.7rem 2rem 1.1rem}
+ .panes .say p{font-size:1.95rem}.panes .say p.long,#weekly .say p.long,#watch .say p.long{font-size:1.5rem;line-height:1.55}#tender .say p.long{font-size:1.4rem;line-height:1.5}#phone-do h2{font-size:3rem}#phone-do .say{padding:1.7rem 2rem 1.1rem}
  .copy{min-height:44px;padding:0 1.8rem;font-size:1.5rem}
  #room{--cx:50;--cy:42;width:44rem}
  #placement,#placement.turn-only{left:50%;bottom:auto;top:41.5rem}#placement button{padding:0 1.5rem;font-size:max(1.4rem,13px)}.focused #placement{display:none}
@@ -650,6 +650,11 @@ mark{color:inherit;background:var(--k);border-radius:.3em;padding:.06em .2em;-we
  <div class="say"><p class="long">每天早上 7 點自動幫我盯日本機票並比價：<mark class="fill">〔台北〕</mark>飛<mark class="fill">〔東京〕</mark>來回，<mark class="fill">〔出發日期〕</mark>去、<mark class="fill">〔回程日期〕</mark>回，<mark class="fill">〔2〕</mark>位大人。含稅總價低於<mark class="fill">〔價格〕</mark>元，立刻推播叫我買，並附上航空公司、航班時間、是否含託運行李和購買連結。不要自動下單。</p><div><small>先填好〔 〕，再允許手機通知</small><button class="copy" type="button">複製指令</button></div></div></div>
 </section>
 
+<section class="pg" id="tender" style="--bg:#ffd3c2" data-title="標案追蹤"><div class="split">
+ <div><h2>適合的標案，<br>主動提醒你</h2><p class="txt">寫清楚你做什麼、預算多少、哪個地區，它只挑適合的通知你。</p><p class="txt">投標前，自己點進公告核對截止日和廠商資格。</p></div>
+ <div class="say"><p class="long">每週一到週五早上<mark class="fill">〔9 點〕</mark>，到政府電子採購網查前一個工作天新公告的標案，找出和<mark class="fill">〔AI 教育訓練、網站建置、數位行銷〕</mark>有關、預算<mark class="fill">〔10 萬到 200 萬〕</mark>元、履約地點在<mark class="fill">〔台中或不限〕</mark>的案子，最多 3 件。每件列出標案名稱、機關、預算、截止投標日、廠商資格和公告連結，並用一句話說明為什麼適合我。查不到就寫「待確認」，不要猜。沒有適合的就不要通知我。查詢失敗時也要告訴我；遇到驗證碼就停下來，附上連結讓我自己看。只提醒，不要代我領標或投標。</p><div><small>先填好〔 〕，再允許手機通知</small><button class="copy" type="button">複製指令</button></div></div></div>
+</section>
+
 <section class="pg" id="weekly" style="--bg:var(--cream)" data-title="每週回顧"><div class="split">
  <div><h2>每週回顧，<br>也交給它</h2><p class="txt">每週一，它先幫你分好哪些要做、哪些延後、哪些可以取消。</p><p class="txt">它只給建議，行事曆由你自己改。</p></div>
  <div class="say"><p class="long">每週一請根據我上週的進度、本週行程和截止日，把工作分成這週完成、延後處理、建議取消三類。每項寫出原因和下一步，再排出今天最重要的 3 件事。只提供建議，先不要修改行事曆。</p><div><small>先連行事曆，寫下上週進度</small><button class="copy" type="button">複製指令</button></div></div></div>
@@ -725,7 +730,7 @@ mark{color:inherit;background:var(--k);border-radius:.3em;padding:.06em .2em;-we
  <div class="panes faq">
  <article class="job"><details name="q"><summary>怎麼確認下載到對的 App？</summary><p>搜尋全名 Muse from Meta，確認開發者是 Meta Platforms, Inc.，再核對圖示。</p></details><details name="q"><summary>要不要連接 FB、IG？</summary><p>註冊時先分開。要整理 IG 收藏、排程發文或發 Threads 時，再到「設定、連接器」連接。</p></details><details name="q"><summary>三個安全權限是哪三個？</summary><p>權限設成「一律詢問」、決定要不要關閉資料訓練、不貼密碼和證件。</p></details><details name="q"><summary>加入後 48 小時內要做什麼？</summary><p>到設定兌換邀請碼。註冊時不需要填，過了時間就來不及。</p></details><details name="q"><summary>怎麼讓它更懂我？</summary><p>先告訴它你的身分、習慣和界線。點上方頭像，還能改名字、SOUL（個性）和記憶。</p></details></article>
  <article class="job"><details name="q"><summary>什麼事適合先交給 Muse？</summary><p>每週都要重做、要跑好幾個步驟的事，像訂位、比價、整理收藏和信件。先挑一件小事開始。</p></details><details name="q"><summary>主要和副聊天室怎麼分？</summary><p>臨時問一句、交代小事，用主要聊天室。會做好幾天的事，開一間副聊天室。兩邊記憶共用。</p></details><details name="q"><summary>指令裡的括號怎麼處理？</summary><p>括號裡的都是範例，換成自己的內容再送出，像店名、日期、人數和金額。</p></details><details name="q"><summary>怎樣才算訂到位子？</summary><p>先看它列的訂位摘要和低消規則，你確認後才送出。收到店家的成功通知，才算訂到。</p></details><details name="q"><summary>什麼時候用自己的瀏覽器？</summary><p>需要你已登入的網站時。先裝外掛、勾選「使用此瀏覽器」，做完之前瀏覽器要開著。</p></details></article>
- <article class="job"><details name="q"><summary>排程要寫清楚哪四件事？</summary><p>多久一次、幾點、資料從哪來、什麼情況通知。</p></details><details name="q"><summary>電腦關機，排程還會跑嗎？</summary><p>會，排程在雲端執行。每跑一次都會用掉額度，不需要的就到「查看排定任務」刪除。</p></details><details name="q"><summary>收到機票低價通知，然後呢？</summary><p>先點進去確認價格還在、含不含託運行李，再自己下單。指令設的是一天查一次，價格可能已經變了。</p></details><details name="q"><summary>它會不會自己發文、花錢？</summary><p>權限設成「一律詢問」，發佈、送出、花錢之前都要你點頭。廣告和私訊也一樣。</p></details></article>
+ <article class="job"><details name="q"><summary>排程要寫清楚哪四件事？</summary><p>多久一次、幾點、資料從哪來、什麼情況通知。</p></details><details name="q"><summary>電腦關機，排程還會跑嗎？</summary><p>會，排程在雲端執行。每跑一次都會用掉額度，不需要的就到「查看排定任務」刪除。</p></details><details name="q"><summary>收到機票低價通知，然後呢？</summary><p>先點進去確認價格還在、含不含託運行李，再自己下單。指令設的是一天查一次，價格可能已經變了。</p></details><details name="q"><summary>追蹤標案時遇到驗證碼？</summary><p>它會停下來附上連結，你自己點進政府電子採購網看。投標前也要在那裡核對截止日和廠商資格。</p></details><details name="q"><summary>它會不會自己發文、花錢？</summary><p>權限設成「一律詢問」，發佈、送出、花錢之前都要你點頭。廣告和私訊也一樣。</p></details></article>
  <article class="job"><details name="q"><summary>做影片前，先想清楚什麼？</summary><p>市場趨勢、競品、受眾、腳本、畫面，還有希望觀眾看完做什麼。</p></details><details name="q"><summary>帶貨影片的提示詞寫什麼？</summary><p>主要人＆物、在哪裡、做什麼、說什麼、規格，再附上產品圖和角色圖。</p></details><details name="q"><summary>怎麼學別人的影片？</summary><p>請它依時間碼拆解開頭、推進和結尾，再做一個不同題材的原創版本。它說看不到畫面，就不要採用。</p></details><details name="q"><summary>發布前要檢查哪四件事？</summary><p>人物、品牌、標示、商用。只用自己或虛構的人，擬真人物要標明 AI。</p></details></article>
  </div></div>
 </section>
