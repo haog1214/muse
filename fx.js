@@ -128,7 +128,7 @@ function pick(k,fx=true){
   const t=$('#t-'+k);tools.style.setProperty('--bg',t.dataset.bg);
   if(fx)enter(t);
 }
-$$('.picks button').forEach(b=>b.onclick=()=>pick(b.dataset.pick));pick('muse',false);
+$$('.picks button').forEach(b=>b.onclick=()=>pick(b.dataset.pick));pick('grok',false);
 $$('.do').forEach(box=>{const T=$$('.tabs button',box),J=$$('.job',box);
   const set=(i,fx)=>{T.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));J.forEach((j,k)=>j.classList.toggle('on',k===i));if(fx)enter(J[i])};
   T.forEach((b,i)=>b.onclick=()=>set(i,true));set(0)});
